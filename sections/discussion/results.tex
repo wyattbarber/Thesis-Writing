@@ -267,6 +267,17 @@ between these two tests or other uncontrolled variables.
     \label{fig:zigzag-2obj-compare}
 \end{figure}
 
+Overall, the background of the scene in which a perch is being detected can introduce a number of failures to the
+detection process, at different stages based on the exact color and texture of the background. Future work to improve 
+the removal of low-quality data from the point cloud would have a large impact on the success rate of the detection process.
+Machine learning based methods may find use here, either to identify pixels that are likely to have poor quality disparity data,
+refine the disparity data, or identify pixels that are most likely to be perches. However, it may be difficult to 
+find suitable datasets for the perching task, and creating a new dataset would be a time-consuming task. It may also be 
+possible to use a depth estimation method based on optical flow and IMU measurements (as explored in 
+appendix \ref{app:detect-proto}) as a confidence check, and reject pixels where the optical flow and disparity based
+measurements diverge too much. However, the depth estimations provided by optical flow may be too error-prone to act as
+a useful cross-check.
+
 
 \subsection{Impact of Distance on Perch Detection Errors}
 
@@ -304,8 +315,21 @@ of the line, to shift away from the intended central axis of the object towards 
 as on-screen. This causes azimuth angle error to increase as the object gets closer, or more specifically as the object appears wider
 relative to the image frame.
 
+%TODO: Add figure illustrating azimuth error causes here, refine above description
+
 That the azimuth error increases and becomes more variable as distance decreases could pose an issue for using this device to guide a drone
 to a perch. The azimuth angle would be critical for setting the yaw controls of the drone such that it is correctly aligned with the perch.
 If this control destabilizes as the drone approaches the perch, that would guide the drone to the incorrect target position and cause perching 
 to fail. Solving this issue would likely require changing how line positions are detected and refined in the Hough transform algorithm.
 
+To avoid azimuth estimation errors from preventing perching, modifications to the grasper could be made 
+resembling the design by Hoang et al. \cite{hoang_autonomous_2024} (shown in Fig. \ref{fig:clasp}), 
+in which additional guides help ensure the drone is pushed into the correct position as it moves upward
+to the perch. This would be a simple solution, though it would add weight to the device. 
+
+Additionally, estimates of the perch width could be used to estimate the likelihood that azimuth errors 
+interfere with perching, using the known parameters of the size of the opening in the clasp, and the spacing between
+the clasps (if two clasp devices are used). Since the errors are smaller for thinner perches, the width measurement 
+can act as an estimation of the worst-case azimuth angle error. 
+
+% TODO: Formula and/or figure here?
