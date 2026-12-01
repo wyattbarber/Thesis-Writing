@@ -17,4 +17,9 @@ shows consistent errors under 8 degrees, the tendency of azimuth estimation to b
 prevent the perch detection method from guiding a drone to a perch even under ideal conditions. Refinement of the line detection algorithm 
 to produce more consistent orientation estimates is needed for this method to find use in field applications. 
 
-% TODO: Add bit about background quality improvements being the highest priority area of future work
+Overall improving the ability of the image processing pipeline to remove background points that are likely to have low quality disparity data
+or be unlikely to correspond to valid perches was identified as the most impactful area for future work, as this could impact many of the 
+issues identified in this thesis. Removing low quality background data could solve the dependency of detection success rate on the color and 
+pattern of the background. Reducing the total number of points given to the Hough transform also reduces processing time, increasing the 
+responsiveness of this design under dynamic conditions. Better background removal could also improve perch orientation estimation, by reducing 
+the number of background points that are incorrectly detected as belonging to a perch and influencing its width and azimuth estimates.
