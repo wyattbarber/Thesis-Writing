@@ -51,7 +51,7 @@ background, if sufficient data were available. Alternatively, better means of es
 accuracy of disparity data could be used to reject low confidence pixels (since rejection of 
 low-quality data is what the background removal achieved). One method to do this could be
 to compare the disparity data against time series data across consecutive image frames, 
-such as optical flow. Optical flow, paired with IMU data encoding the drones orientation 
+such as optical flow. Optical flow, paired with inertial measurement unit (IMU) data encoding the drones orientation 
 and motion, could provide additional depth estimation data to separate out the highest quality
 foreground pixels. Similarly, tracking detected lines across frames and checking their relative 
 position change against the drones own motion, then rejecting lines that were not detected close enough
