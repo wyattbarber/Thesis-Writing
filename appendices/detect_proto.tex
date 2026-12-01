@@ -41,13 +41,14 @@ in camera coordinates it would be had the camera not rotated (equation \ref{eqn:
                 0 & 0 & 1 \\
             \end{bmatrix} 
             \bar{r_2}
-    \end{equation}
+    \end{equation}\\
     Where:
     \begin{itemize}
-        \item ($\Delta\Phi$): Roll angle [rad]
-        \item ($\Delta\Theta$): Pitch angle [rad]
-        \item ($\Delta\Psi$): Yaw angle [rad]
+        \item ($\Delta\Phi$): Change in roll angle [rad]
+        \item ($\Delta\Theta$): Change in pitch angle [rad]
+        \item ($\Delta\Psi$): Change in yaw angle [rad]
     \end{itemize}
+    \vspace{\baselineskip}
 \end{minipage}
 
 Then the angle $\lambda$ between $\bar{r_1}$ and $\bar{{r_2}`}$ is found from the dot product of the two vectors.
@@ -61,12 +62,14 @@ The velocity used here is only the component in the forward direction, the camer
     \label{eqn:dist}
     \begin{equation}
         D = \frac{v * sin(\gamma)}{OF}
-    \end{equation}
+    \end{equation}\\
+    Where:
     \begin{itemize}
         \item $v$: Velocity component of the drone in the cameras x-y plane [$\frac{m}{s}$]
         \item $\gamma$: The angle between the vector $[0, 0, 1]$ (outward ray from the images center) and $\bar{r_1}$ [rad].
         \item $OF$: Optical flow after the transform in equation \ref{eqn:derotate} has been applied [$\frac{rad}{sec}$] 
     \end{itemize}   
+    \vspace{\baselineskip}
 \end{minipage}
 
 The method tested here was similar, however Farneback optical flow was used instead of Lukas-Kanade.
@@ -162,13 +165,14 @@ the filtered flow was only the vector components that pointed opposite the direc
     \label{eqn:tan}
     \begin{equation}
         D = \frac{v}{OF * cos(\gamma)}
-    \end{equation}
+    \end{equation}\\
     Where:
     \begin{itemize}
         \item $v$: Velocity component of the drone in the cameras x-y plane [$\frac{m}{s}$]
         \item $\gamma$: The angle between the vector $[0, 0, 1]$ (outward ray from the images center) and $\bar{r_1}$ [rad].
         \item $OF$: Optical flow after the transform in equation \ref{eqn:derotate} has been applied [$\frac{rad}{sec}$] 
     \end{itemize}       
+    \vspace{\baselineskip}
 \end{minipage}
 
 
@@ -207,21 +211,21 @@ for this thesis:
 \begin{figure}[H]
     \centering
     \begin{subfigure}[b]{\textwidth}
-        \begin{subfigure}[b]{0.33\textwidth}
+        \begin{subfigure}[b]{0.32\textwidth}
             \centering
             \includegraphics[width=\textwidth]{appendices/detect-proto-img.png}
             \caption{Left camera image of a rectangular test perch.}
             \label{fig:detect-profile-proto:img}
         \end{subfigure}
         \hfill
-        \begin{subfigure}[b]{0.33\textwidth}
+        \begin{subfigure}[b]{0.32\textwidth}
             \centering
             \includegraphics[width=\textwidth]{appendices/detect-proto-lines.png}
             \caption{Image showing the parallel line segments detected in \ref{fig:detect-profile-proto:img}.}
             \label{fig:detect-profile-proto:lines}
         \end{subfigure}
         \hfill
-        \begin{subfigure}[b]{0.33\textwidth}
+        \begin{subfigure}[b]{0.32\textwidth}
             \centering
             \includegraphics[width=\textwidth]{appendices/detect-proto-depth.png}
             \caption{Select depth profiles between 4 pairs of parallel line segments in \ref{fig:detect-profile-proto:lines}.
