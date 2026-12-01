@@ -21,7 +21,7 @@ cameras focal length in pixels.
 A rotation matrix is created from the change in orientation and used to rotate $\bar{r_2}$ to the position
 in camera coordinates it would be had the camera not rotated (equation \ref{eqn:derotate}).
 
-\begin{eqn}
+\begin{minipage}{\linewidth}
     \label{eqn:derotate}
     \begin{equation}
         \bar{{r_2}`} = 
@@ -48,7 +48,7 @@ in camera coordinates it would be had the camera not rotated (equation \ref{eqn:
         \item ($\Delta\Theta$): Pitch angle [rad]
         \item ($\Delta\Psi$): Yaw angle [rad]
     \end{itemize}
-\end{eqn}
+\end{minipage}
 
 Then the angle $\lambda$ between $\bar{r_1}$ and $\bar{{r_2}`}$ is found from the dot product of the two vectors.
 From this the optical flow $OF$ in $\frac{rad}{s}$ can be found by dividing $\lambda$ by the time elapsed 
@@ -57,7 +57,7 @@ between the two frames.
 Zingg et al. estimate the distance for a pair of matched pixels using equation \ref{eqn:dist}.
 The velocity used here is only the component in the forward direction, the cameras z axis \cite{zingg_mav_2010}.
 
-\begin{eqn}
+\begin{minipage}{\linewidth}
     \label{eqn:dist}
     \begin{equation}
         D = \frac{v * sin(\gamma)}{OF}
@@ -67,7 +67,7 @@ The velocity used here is only the component in the forward direction, the camer
         \item $\gamma$: The angle between the vector $[0, 0, 1]$ (outward ray from the images center) and $\bar{r_1}$ [rad].
         \item $OF$: Optical flow after the transform in equation \ref{eqn:derotate} has been applied [$\frac{rad}{sec}$] 
     \end{itemize}   
-\end{eqn}
+\end{minipage}
 
 The method tested here was similar, however Farneback optical flow was used instead of Lukas-Kanade.
 Farneback optical flow produces a dense measurement of the flow. It is also slower to compute, but is preferable for two reasons:
@@ -158,7 +158,7 @@ Similar to the filtering of optical flow vectors previously described, an altern
 flow vectors in this estimation. Rather than keeping only the component pointing away from the center of the image, here
 the filtered flow was only the vector components that pointed opposite the direction of the drone's velocity vector component in the x-y plane.
 
-\begin{eqn}
+\begin{minipage}{\linewidth}
     \label{eqn:tan}
     \begin{equation}
         D = \frac{v}{OF * cos(\gamma)}
@@ -169,7 +169,7 @@ the filtered flow was only the vector components that pointed opposite the direc
         \item $\gamma$: The angle between the vector $[0, 0, 1]$ (outward ray from the images center) and $\bar{r_1}$ [rad].
         \item $OF$: Optical flow after the transform in equation \ref{eqn:derotate} has been applied [$\frac{rad}{sec}$] 
     \end{itemize}       
-\end{eqn}
+\end{minipage}
 
 
 \begin{figure}[H]
