@@ -3,7 +3,7 @@
 \usepackage[letterpaper, margin=1in]{geometry}
 \usepackage[style=ieee,backend=bibtex]{biblatex}
 \usepackage{setspace}
-\usepackage{hyperref}
+\usepackage[breaklinks=true]{hyperref}
 \usepackage{spreadtab}
 \usepackage{amsmath}
 \usepackage{minted}
@@ -16,6 +16,11 @@
 \usepackage{rotating}
 \usepackage{placeins}
 \usepackage{newfloat}
+
+% Reduce citation URL break penalties to fit correctly in margins
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setcounter{biburlnumpenalty}{9000}
 
 
 \newfloat{formula}{thp}{loe}
