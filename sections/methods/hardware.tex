@@ -5,7 +5,7 @@ that intends to attach a drone beneath a perch such as a power line or tree bran
 include the device proposed by Hoang et al. (shown in Fig. \ref{fig:clasp}) \cite{hoang_autonomous_2024}
 and the device proposed by Kitchen et al. (shown in Fig. \ref{fig:kitchen-grasper}) \cite{kitchen_design_2020}.
 An illustration of how this device is intended to attach a drone to a perch is shown in Fig. \ref{fig:perch-illustration}.
-Early prototypes for the grasper that were explored but rejected are described in appendix \ref{app:grasp-proto}.
+Early prototypes for the grasper that were explored but rejected are described in Appendix \ref{app:grasp-proto}.
 
 \begin{figure}[H]
     \centering
@@ -40,7 +40,7 @@ Early prototypes for the grasper that were explored but rejected are described i
 \subsubsection{Latch Mechanism}
 
 The chosen design for the grasper consists of a rotating clasp, driven by a continuous rotation, speed-controlled hobby servo motor. 
-A rendering of the design is shown in Fig. \ref{fig:clasp-design}, and the OpenSCAD source used to create it can be found in appendix \ref{app:grasper-scad}.
+A rendering of the design is shown in Fig. \ref{fig:clasp-design}, and the OpenSCAD source used to create it can be found in Appendix \ref{app:grasper-scad}.
 The \texttt{BOSL2} library \cite{belfryscad_bosl2_nodate} was used to create the gear components.
 
 \begin{figure}[H]
@@ -68,7 +68,7 @@ The \texttt{BOSL2} library \cite{belfryscad_bosl2_nodate} was used to create the
 
 The device in Fig. \ref{fig:clasp-design} here has an inner radius of 35mm, which results in it being able to accept a perch of up to 
 50mm diameter. The outer radius of the device is 50mm. The latch component (green object in Fig. \ref{fig:clasp-design})
-has a radial width of 7.4mm. The code in appendix \ref{app:grasper-scad} is parameterized such that the grasper can easily
+has a radial width of 7.4mm. The code in Appendix \ref{app:grasper-scad} is parameterized such that the grasper can easily
 be modified to grow to accommodate larger perches, or be shrunk to work with smaller perches while saving weight and space.
 
 It is worth noting that this device will not prevent the device from swinging, that is it provides no means 
@@ -93,9 +93,9 @@ wrong direction, after roughly 20 cycles. Time limits such that the grasper woul
 until at least 200ms had elapsed, and would automatically stop if 2s had elapsed, were implemented to reduce 
 the rate of zero point drift.
 
-The schematic of the servo control module can be seen in appendix \ref{app:schematics},
+The schematic of the servo control module can be seen in Appendix \ref{app:schematics},
 Fig. \ref{fig:clasp-ctl}. The schematic showing the compute module and its interface to the
-servo controller can be seen in appendix \ref{app:schematics},
+servo controller can be seen in Appendix \ref{app:schematics},
 Fig. \ref{fig:cpu-module}.
 
 
@@ -125,7 +125,7 @@ and the results are summarized in Section \ref{sec:results:capacity}.
 \end{figure}
 
 Goal 4 of Table \ref{tab:design-goals} was verified by weighing the individual components of the completed device.
-The measured weights are recorded in table \ref{tab:weights}.
+The measured weights are recorded in Table \ref{tab:weights}.
 
 To verify that the proposed design can open and close reliably (enabling repeated attaching and detaching, 
 goal 2 of Table \ref{tab:design-goals}), the opening and closing process was manually 

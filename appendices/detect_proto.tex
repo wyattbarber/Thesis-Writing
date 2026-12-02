@@ -19,7 +19,7 @@ of each pixel (with the origin in the center of the image) and the z axis coordi
 cameras focal length in pixels.
 
 A rotation matrix is created from the change in orientation and used to rotate $\bar{r_2}$ to the position
-in camera coordinates it would be had the camera not rotated (equation \ref{eqn:derotate}).
+in camera coordinates it would be had the camera not rotated ((\ref{eqn:derotate})).
 
 \begin{minipage}{\linewidth}
     \label{eqn:derotate}
@@ -55,7 +55,7 @@ Then the angle $\lambda$ between $\bar{r_1}$ and $\bar{{r_2}`}$ is found from th
 From this the optical flow $OF$ in $\frac{rad}{s}$ can be found by dividing $\lambda$ by the time elapsed 
 between the two frames.
 
-Zingg et al. estimate the distance for a pair of matched pixels using equation \ref{eqn:dist}.
+Zingg et al. estimate the distance for a pair of matched pixels using (\ref{eqn:dist}).
 The velocity used here is only the component in the forward direction, the cameras z axis \cite{zingg_mav_2010}.
 
 \begin{minipage}{\linewidth}
@@ -67,7 +67,7 @@ The velocity used here is only the component in the forward direction, the camer
     \begin{itemize}
         \item $v$: Velocity component of the drone in the cameras x-y plane [$\frac{m}{s}$]
         \item $\gamma$: The angle between the vector $[0, 0, 1]$ (outward ray from the images center) and $\bar{r_1}$ [rad].
-        \item $OF$: Optical flow after the transform in equation \ref{eqn:derotate} has been applied [$\frac{rad}{sec}$] 
+        \item $OF$: Optical flow after the transform in (\ref{eqn:derotate}) has been applied [$\frac{rad}{sec}$] 
     \end{itemize}   
     \vspace{\baselineskip}
 \end{minipage}
@@ -154,7 +154,7 @@ estimating distance. This is for two reasons:
         the center \cite{zingg_mav_2010}. This would limit the possible camera positions and detectable perch locations.
 \end{enumerate}
 
-To estimate depth from the tangential velocity component, equation \ref{eqn:tan} was used. 
+To estimate depth from the tangential velocity component, (\ref{eqn:tan}) was used. 
 This estimation performed worse than the previous method, as shown in Fig. \ref{fig:errors_tan}.
 
 Similar to the filtering of optical flow vectors previously described, an alternative filtering option was applied to the
@@ -170,7 +170,7 @@ the filtered flow was only the vector components that pointed opposite the direc
     \begin{itemize}
         \item $v$: Velocity component of the drone in the cameras x-y plane [$\frac{m}{s}$]
         \item $\gamma$: The angle between the vector $[0, 0, 1]$ (outward ray from the images center) and $\bar{r_1}$ [rad].
-        \item $OF$: Optical flow after the transform in equation \ref{eqn:derotate} has been applied [$\frac{rad}{sec}$] 
+        \item $OF$: Optical flow after the transform in (\ref{eqn:derotate}) has been applied [$\frac{rad}{sec}$] 
     \end{itemize}       
     \vspace{\baselineskip}
 \end{minipage}

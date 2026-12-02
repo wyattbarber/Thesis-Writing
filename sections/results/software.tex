@@ -1,15 +1,15 @@
 \subsection{Perch Detection Success Rate} \label{sec:results:perch-rate}
 
-For each test trial in table \ref{tab:vision-test-cases}, in Section \ref{sec:methods:collection-single}, table \ref{tab:success-rates} shows
+For each test trial in Table \ref{tab:vision-test-cases}, in Section \ref{sec:methods:collection-single}, Table \ref{tab:success-rates} shows
 the percentage of samples in which the object was correctly detected. Table \ref{tab:success-rates-dist}
 shows the same data, but with success rates reported for each distance between camera and object that 
-was tested. Each success rate in table \ref{tab:success-rates-dist} are the percent of the 20 total
+was tested. Each success rate in Table \ref{tab:success-rates-dist} are the percent of the 20 total
 samples for that background and distance that were marked as valid, using the procedure described in 
 Section \ref{sec:methods:analysis-success-rate}.
 
 \begin{table}[H]
     \centering
-    \caption{Detection success rate for each background in table \ref{tab:vision-test-cases}. Each row corresponds to 60 samples.}
+    \caption{Detection success rate for each background in Table \ref{tab:vision-test-cases}. Each row corresponds to 60 samples.}
     \label{tab:success-rates}
     \begin{tabular}{|c||c|}
         \hline
@@ -24,7 +24,7 @@ Section \ref{sec:methods:analysis-success-rate}.
 
 \begin{table}[H]
     \centering
-    \caption{Detection success rate for each background and distance in table \ref{tab:vision-test-cases}. Each row corresponds to 20 samples.}
+    \caption{Detection success rate for each background and distance in Table \ref{tab:vision-test-cases}. Each row corresponds to 20 samples.}
     \label{tab:success-rates-dist}
     \begin{tabular}{|c|c||c|}
         \hline
@@ -102,14 +102,14 @@ tested.
 
 \subsection{Perch Detection Accuracy} \label{sec:results:perch-accuracy}
 
-Data for each error metric are shown in the following tables: distance errors in table \ref{tab:dist-error}, azimuth errors 
-in table \ref{tab:azim-error}, and elevation errors in table \ref{tab:elev-error}.
+Data for each error metric are shown in the following tables: distance errors in Table \ref{tab:dist-error}, azimuth errors 
+in Table \ref{tab:azim-error}, and elevation errors in Table \ref{tab:elev-error}.
 Violin plots showing the distributions of errors for all samples are also included: distance errors in Fig. \ref{fig:dist-error}, azimuth errors 
 in Fig. \ref{fig:azim-error}, and elevation errors in Fig. \ref{fig:elev-error}.
 
 Since only the valid samples were used to calculate detection errors, the sample count used for error calculations is given in
-table \ref{tab:error-sample-counts}. This is calculated as the sum of samples that 
-were marked valid at each distance for all backgrounds, using the success rates in table \ref{tab:success-rates-dist}.
+Table \ref{tab:error-sample-counts}. This is calculated as the sum of samples that 
+were marked valid at each distance for all backgrounds, using the success rates in Table \ref{tab:success-rates-dist}.
 
 All error values are signed, rather than absolute values, to retain visibility to any bias towards under or over estimating
 values.
@@ -181,7 +181,7 @@ values.
     \caption{Distance measurement errors versus actual distance to object, for all background types.
     The error bars at 2000mm distance do show 0 standard deviation; all measurements there
     were indeed identical due to the large quantization step size of depth values at large distances.
-    The data shown here is the same data as table \ref{tab:dist-error}.}
+    The data shown here is the same data as Table \ref{tab:dist-error}.}
     \label{fig:dist-error}
 \end{figure}
 
@@ -189,7 +189,7 @@ values.
     \centering
     \includegraphics[width=\textwidth]{sections/results/azimuth-error.png}
     \caption{Azimuth angle measurement errors versus distance to object, for all background types.
-    The data shown here is the same data as table \ref{tab:azim-error}.}
+    The data shown here is the same data as Table \ref{tab:azim-error}.}
     \label{fig:azim-error}
 \end{figure}
 
@@ -199,7 +199,7 @@ values.
     \caption{Elevation angle measurement errors versus distance to object, for all background types.
     The error bars at 2000mm distance do show 0 standard deviation; all measurements there
     were indeed identical due to the large quantization step size of depth values at large distances.
-    The data shown here is the same data as table \ref{tab:elev-error}.}
+    The data shown here is the same data as Table \ref{tab:elev-error}.}
     \label{fig:elev-error}
 \end{figure}
 
@@ -274,7 +274,7 @@ they were collected after the camera positioning had been changed to allow detec
     \centering
     \includegraphics[width=\textwidth]{sections/results/dist-error-near.png}
     \caption{Distance measurement errors versus actual distance to object for all small distance tests.
-    The data shown here is the same data as table \ref{tab:dist-error-near}.}
+    The data shown here is the same data as Table \ref{tab:dist-error-near}.}
     \label{fig:dist-error-near}
 \end{figure}
 
@@ -282,7 +282,7 @@ they were collected after the camera positioning had been changed to allow detec
     \centering
     \includegraphics[width=\textwidth]{sections/results/azimuth-error-near.png}
     \caption{Azimuth angle measurement errors versus distance to object for all small distance tests.
-    The data shown here is the same data as table \ref{tab:azim-error-near}.}
+    The data shown here is the same data as Table \ref{tab:azim-error-near}.}
     \label{fig:azim-error-near}
 \end{figure}
 
@@ -290,6 +290,6 @@ they were collected after the camera positioning had been changed to allow detec
     \centering
     \includegraphics[width=\textwidth]{sections/results/elevation-error-near.png}
     \caption{Elevation angle measurement errors versus distance to object for all small distance tests.
-    The data shown here is the same data as table \ref{tab:elev-error-near}.}
+    The data shown here is the same data as Table \ref{tab:elev-error-near}.}
     \label{fig:elev-error-near}
 \end{figure}

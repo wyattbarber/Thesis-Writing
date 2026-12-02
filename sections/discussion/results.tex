@@ -1,7 +1,7 @@
 \subsection{Grasper Mechanism Weight and Strength}
 
 The results in Section \ref{sec:results:capacity} show that the device is capable of holding
-over twice the target weight. Using equation \ref{eqn:load-lim}, the verified 
+over twice the target weight. Using (\ref{eqn:load-lim}), the verified 
 limit of 8.7 kg means this device as currently designed can support a drone of up to 1.17 kg.
 
 Though the weight of a single grasper, 41.5g, is within the 47.5g target, the total weight of the device is well over it; the achieved weight of
@@ -274,7 +274,7 @@ Machine learning based methods may find use here, either to identify pixels that
 refine the disparity data, or identify pixels that are most likely to be perches. However, it may be difficult to 
 find suitable datasets for the perching task, and creating a new dataset would be a time-consuming task. It may also be 
 possible to use a depth estimation method based on optical flow and IMU measurements (as explored in 
-appendix \ref{app:detect-proto}) as a confidence check, and reject pixels where the optical flow and disparity based
+Appendix \ref{app:detect-proto}) as a confidence check, and reject pixels where the optical flow and disparity based
 measurements diverge too much. However, the depth estimations provided by optical flow may be too error-prone to act as
 a useful cross-check.
 
@@ -286,13 +286,13 @@ distance averaging 10mm. The standard deviation $\sigma_{\Delta d}$ also decreas
 are promising for the devices potential to guide a drone to a perch; the errors both decrease and the measurement becomes
 more stable as the drone approaches.
 
-The tests at lower distances, in table \ref{tab:dist-error-near} and Fig. \ref{fig:dist-error-near} show that the trend of lower 
+The tests at lower distances, in Table \ref{tab:dist-error-near} and Fig. \ref{fig:dist-error-near} show that the trend of lower 
 $\sigma_{\Delta d}$ at lower distances continues. The average error $\mu_{\Delta d}$ does not decrease as it does in the larger distances,
 though at this range variation in the exact position of the test object is likely a major contributor to the error rather than only errors
 in the detection pipeline.
 
 Interestingly, $\sigma_{\Delta d}$ is zero at 2000mm distance; all measured distances are identical. 
-This can also be seen in the elevation angle measurement errors at 2000mm, in table \ref{tab:elev-error} and Fig. \ref{fig:elev-error}. 
+This can also be seen in the elevation angle measurement errors at 2000mm, in Table \ref{tab:elev-error} and Fig. \ref{fig:elev-error}. 
 This may be a result of the depth measurement quantization.
 Since depth is measured from pixel disparity, depth is quantized with a step size depending on the camera's calibration data. 
 
@@ -305,9 +305,9 @@ For the elevation angle, the variation is larger at small distances because the
 small quantization step allows the object to be detected tilted across multiple depth planes. But at larger distances the step size is
 again larger than the measurement noise, so the object is only ever detected in one exactly vertical depth plane.
 
-The azimuth angle errors in table \ref{tab:azim-error} and Fig. \ref{fig:azim-error} show a trend of increasing $\mu_{\Delta \alpha}$ 
+The azimuth angle errors in Table \ref{tab:azim-error} and Fig. \ref{fig:azim-error} show a trend of increasing $\mu_{\Delta \alpha}$ 
 and  $\sigma_{\Delta \alpha}$  as the distance to the object decreases. This trend continues in the results of the small distance tests,
-in table \ref{tab:azim-error-near} and Fig. \ref{fig:azim-error-near}.
+in Table \ref{tab:azim-error-near} and Fig. \ref{fig:azim-error-near}.
 This may be due to how the Hough transform detects line direction: once points are identified that are all close to a highly voted line,
 the line parameters are refined by PCA on the points assigned to that line. When the object is close to the camera, it appears
 wider in the frame than when it is far. This creates more room for its first principal component, which is used as the refined direction

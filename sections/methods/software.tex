@@ -2,7 +2,7 @@
 
 The perch detection method implemented is similar to that designed by von Frankenburg and Nokleby \cite{von_frankenberg_detection_2020},
 where cylindrical shapes are detected in a point cloud. This was selected over the method of Kominami et al. \cite{kominami_detection_2023}
-due to issues with noisy depth data, described further in appendix \ref{app:detect-proto}.
+due to issues with noisy depth data, described further in Appendix \ref{app:detect-proto}.
 To meet goal 6 in Table \ref{tab:design-goals},
 the 3D Hough transform algorithm proposed by Dalitz et al. \cite{dalitz_iterative_2017} 
 was used for detecting candidate lines.
@@ -10,7 +10,7 @@ was used for detecting candidate lines.
 The final perch detection concept was implemented in C++, compiled with GCC 14.2.0 for Debian 13.2,
 and executed on a Raspberry Pi Compute Module 4. The diagram in figure \ref{fig:sw-flow} provides a high-level illustration of the steps in the 
 image processing pipeline and how data flows between them.
-The schematic of the device used to perform detection is shown in appendix \ref{app:schematics}, Fig. \ref{fig:cpu-module}.
+The schematic of the device used to perform detection is shown in Appendix \ref{app:schematics}, Fig. \ref{fig:cpu-module}.
 
 
 \begin{figure}[H]
@@ -33,8 +33,8 @@ grayscale, with height of 600px and width of 800px.
 
 Steps 2a and 2b, "Left Stereo Block Matching" and "Right Stereo Block Matching" items in Fig. \ref{fig:sw-flow}, were performed with 
 the \texttt{StereoSGBM} class from OpenCV \cite{bradski_opencv_2000}. The left matcher was constructed with the arguments 
-shown in table \ref{tab:stereo-args} and \texttt{OpenCV}s \texttt{createRightMatcher} function was used to create a right matcher 
-with corresponding parameters. The "minDisparity" and "numDisparities" parameters in table \ref{tab:stereo-args} were calculated
+shown in Table \ref{tab:stereo-args} and \texttt{OpenCV}s \texttt{createRightMatcher} function was used to create a right matcher 
+with corresponding parameters. The "minDisparity" and "numDisparities" parameters in Table \ref{tab:stereo-args} were calculated
 based on the calibration data to give a detection distance range of approximately 0.2 m to 3.0 m.
 
 The left and right matchers were used, instead of only one matcher, to support the next WLS filtering step. The left and right
@@ -72,7 +72,7 @@ the assumption that edges in the grayscale image should correspond to the edges 
 confidence map reflecting the approximate confidence that each disparity is correct.
 
 The \texttt{DisparityWLSFilter} class has 4 arguments that influence how much smoothing it applies and how much the produced disparity follows edges
-in the guide image. The names of those arguments and the values used are listed in table \ref{tab:wls-filter-args}.
+in the guide image. The names of those arguments and the values used are listed in Table \ref{tab:wls-filter-args}.
 
 \begin{table}[H]
     \centering
@@ -306,7 +306,7 @@ Lines produced by the Hough transform are defined by 3 vectors:
     \item Normal: A vector perpendicular to the line, whose magnitude is half the estimated width of the line.
 \end{itemize}
 This Hough transform, with the proposed modifications, has a number of parameters. The parameters and the values set for them 
-in this thesis are listed in table \ref{tab:hough-args}.
+in this thesis are listed in Table \ref{tab:hough-args}.
 
 \begin{table}[H]
     \centering
@@ -354,7 +354,7 @@ the smallest Z-coordinate). This closest line is the final output of the detecti
 
 \subsection{Stereo Camera Calibration} \label{sec:methods:calibration}
 
-A camera calibration script was created using the functions available in OpenCV \cite{bradski_opencv_2000}. The script can be read in appendix \ref{app:cal-code}.
+A camera calibration script was created using the functions available in OpenCV \cite{bradski_opencv_2000}. The script can be read in Appendix \ref{app:cal-code}.
 232 total calibration image pairs were captured. The calibration pattern used was an 8 marker by 11 marker ChArUco board with 20mm checkers and 15mm markers, and a 4x4 AruCo dictionary.
 
 To perform individual camera intrinsic and distortion parameter calibrations, each image was loaded then the pattern corners were detected and matched to the expected board layout.
@@ -470,7 +470,7 @@ Fig. \ref{fig:cal-left}, \ref{fig:cal-right}, and \ref{fig:cal-stereo} show the 
 \subsubsection{Success Rate} \label{sec:methods:analysis-success-rate}
 
 To determine the success rate of perch detection, samples were manually labelled as valid or invalid detections
-using the script in appendix \ref{app:label-code}.
+using the script in Appendix \ref{app:label-code}.
 The script uses binary files saved in the data collection process to display the left camera image from each file and overlay the selected line candidate, alongside colored dots 
 indicating all points that are part of a candidate line. This allows the user to accept an image as a valid detection, or
 reject it if something appears to have gone wrong in the processing. The script then saves a JSON file containing the 
@@ -638,7 +638,7 @@ To first test the detection methods performance under the most controlled condit
 with only one object (a black, 22mm diameter PVC pipe) in the frame. The object was placed at a distance $d = 1000mm$ from the camera, at an azimuth angle (angle between
 object and cameras y-axis) $\alpha = 0^\circ$ and elevation angle (angle between the cameras x-y plane and the object) $\theta = 0^\circ$.
 
-The image processing program was started by the script found in appendix \ref{app:data-coll-code}. Once the output of the program indicated that at least one
+The image processing program was started by the script found in Appendix \ref{app:data-coll-code}. Once the output of the program indicated that at least one
 candidate line had been detected, the program was run until 20 updates had been produced. The script monitored the detection results via serial terminal and saved the position, 
 orientation, and dimensions of the detected object each time a new update was produced by the detection program. At each new update the script also triggered the
 program to save a binary file containing both left and right images, the calculated disparity and confidence map, the filtered point cloud, and information about the 
@@ -662,7 +662,7 @@ geometries. On one hand, the \texttt{StereoSGBM} algorithm used to calculate ste
 textureless regions such as a white wall, as illustrated in Fig. \ref{fig:filter-compare}; since it is based on matching blocks pixels in the left and right image, 
 there is nothing to distinguish correct from incorrect matches if those blocks have no unique textures. 
 
-On the other hand, as shown in table \ref{tab:background-removal} the background removal filter will perform optimally 
+On the other hand, as shown in Table \ref{tab:background-removal} the background removal filter will perform optimally 
 against a white wall where the background pixels all fall neatly into the high-intensity pixel class. 
 In a background with more textures and objects for \texttt{StereoSGBM} to match, the darker pixels that pass through the
 background filter may still lead to more incorrect lines detected in an image.
@@ -775,7 +775,7 @@ according to the method in Section \ref{sec:methods:analysis-success-rate}, and 
 \subsubsection{Success Rate with an Additional Object} \label{sec:methods:collection-multi}
 
 To verify the software's ability to correctly detect the closest perch when multiple possibly valid candidates are present, 
-some of the tests in table \ref{tab:vision-test-cases} were repeated with a second object placed behind the intended target. 
+some of the tests in Table \ref{tab:vision-test-cases} were repeated with a second object placed behind the intended target. 
 The second object was another black PVC pipe, placed at a $30^\circ$ angle relative to the target object and 250mm behind it.
 The test cases 2,3,5,6,8, and 9 (all backgrounds, 1000mm and 2000mm distances) were repeated, the detection success rate was 
 measured by labelling the results as described in Section \ref{sec:methods:analysis-success-rate}, and the results recorded in 
