@@ -315,12 +315,13 @@ of the line, to shift away from the intended central axis of the object towards 
 as on-screen. This causes azimuth angle error to increase as the object gets closer, or more specifically as the object appears wider
 relative to the image frame. Fig. \ref{fig:azim-error} illustrates this.
 
+
 \begin{figure}[H]
     \centering
     \begin{subfigure}[b]{\textwidth}
         \begin{subfigure}[b]{0.45\textwidth}
             \centering
-            \includegraphics[width=\textwidth]{sections/methods/label_good_1.png}
+            \includegraphics[width=\textwidth]{sections/methods/label_good_1_w_width.png}
             \caption{Sample detection results at distance $d = 1m$.}
             \label{fig:azim-error-ex:far}
         \end{subfigure}
@@ -334,7 +335,7 @@ relative to the image frame. Fig. \ref{fig:azim-error} illustrates this.
     \end{subfigure}
     \caption{Illustration of how azimuth estimation error changes between large distances (\ref{fig:azim-error-ex:far})
     and small (\ref{fig:azim-error-ex:close}). The purple points in both images are points that have been identified as belonging to
-    the target perch. \ref{fig:azim-error-ex:close} shows a cluster of background points to the right of the perch that have been 
+    the target perch. The perch is 22mm wide in both images. \ref{fig:azim-error-ex:close} shows a cluster of background points to the right of the perch that have been 
     incorrectly identified as belonging to the perch.
     Note how in \ref{fig:azim-error-ex:close} the wider appearance of the perch allows distortions in the 
     exact boundaries of the points belonging to the line to have 
@@ -356,5 +357,3 @@ Additionally, estimates of the perch width could be used to estimate the likelih
 interfere with perching, using the known parameters of the size of the opening in the clasp, and the spacing between
 the clasps (if two clasp devices are used). Since the errors are smaller for thinner perches, the width measurement 
 can act as an estimation of the worst-case azimuth angle error. 
-
-% TODO: Formula and/or figure here?
