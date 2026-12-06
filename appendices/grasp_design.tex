@@ -1,0 +1,59 @@
+The OpenSCAD code used to generate the final grasper design can be seen below. A drawing of the components this script
+generates can be seen in Fig. \ref{fig:grasper-drawing} with significant dimensions labelled, and values for those 
+dimensions shown in Table \ref{tab:grasper-dims}. 
+All gear components of this design were created with the BOSL2 OpenSCAD library \cite{belfryscad_bosl2_nodate}.
+
+
+\inputminted[linenos, frame=lines, breaklines]{c}{"C:/Users/wyatt/Documents/GVSU/Thesis/design/grasper5/clasp.scad"}
+
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[width=0.6\textwidth]{appendices/clasp-design.png} 
+    \caption{Drawing of the components produced by the grasper OpenSCAD code, with significant dimensions labelled in red, 
+    and each component given a letter label in green. For this thesis, the components were laser cut from 1/8 inch thick plywood.
+    Parts B, F, and G were cut in duplicate to achieve the final thickness, while parts A, C, D, and E were cut only once.
+    Values for the labelled dimensions are given in Table \ref{tab:grasper-dims}. 
+    The radius "r5" and angle "theta\_6" are measured to the position where a servos drive shaft is intended to sit,
+    which is also the center of parts D and E. The 3 tabs at the upper and lower right side of parts A, B, and C that do not
+    have dimensions drawn have outer and inner diameters of "d2" and "d1", respectively, and their precise positioning 
+    is not significant as they are only used to align parts A, B, and C during assembly; it is only important that they are in 
+    the same position in each part. 
+    }
+    \label{fig:grasper-drawing}
+\end{figure}
+
+
+\begin{table}[H]
+    \centering
+    \caption{Dimensions of Grasper Design}
+    \begin{tabular}{| c || c | >{\centering\arraybackslash}m{0.6\textwidth} |}
+        \hline
+        Dimension & Value & Description \\
+        \hline
+        r1 & 35.0 mm & Inner opening radius of grasper. \\
+        r2 & 50.0 mm & Outer radius of grasper.\\
+        r3 & 40.0 mm & Inner radius of latch gear and guide path. \\
+        r4 & 47.0 mm & Outer radius of latch gear and guide path. \\
+        r5 & 60.0 mm & Radius to servo shaft. \\
+        d1 & 4.0 mm & Diameter of holes for alignment and mounting bolts. \\
+        d2 & 10.0 mm & Diameter of tabs for alignment and mounting. \\
+        d3 & 3.0 mm & Diameter of holes for mounting servo motor. \\
+        d4 & 31.8 mm & Outer diameter of servo drive gear. \\
+        l1 & 36.0 mm & Outer length of servo mounting tab. \\
+        l2 & 22.0 mm & Outer width of servo mounting tab. \\
+        l3 & 23.0 mm & Inner length of servo mounting tab. \\
+        l4 & 13.0 mm & Inner width of servo mounting tab. \\
+        l5 & 25.0 mm & Mounting tab spacing. \\
+        cp & 5.0 mm & Circular pitch of gear teeth. \\
+        theta\_1 & 91.2$^\circ$ & Clasp opening angle. \\
+        theta\_2 & 41.2$^\circ$ & Angular width of latch support block. \\
+        theta\_3 & 36.5$^\circ$ & Angular width of servo drive gear slot. \\
+        theta\_4 & 54.4$^\circ$ & Angular with of latch support block. \\
+        theta\_5 & 15.0$^\circ$ & Angular width of stop block. \\
+        theta\_6 & 59.4$^\circ$ & Angular position of servo drive shaft. \\
+        theta\_7 & 160.6$^\circ$ & Latch gear opening angle. \\
+        \hline
+    \end{tabular}
+    \label{tab:grasper-dims}
+\end{table}
