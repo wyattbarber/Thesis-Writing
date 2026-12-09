@@ -107,8 +107,11 @@
 \unnumberedsection{References}
 \printbibliography[heading=none]
 
-
 \begin{appendices}
+
+\counterwithin{figure}{section}
+\renewcommand{\thefigure}{\thesection-\arabic{figure}}
+
     \section{Grasper Device Prototypes}
     \label{app:grasp-proto}
     \input{appendices/grasp_proto}
@@ -126,7 +129,7 @@
     \label{app:schematics}
 
     \subsection{Servo Controller}
- 
+
     \begin{sidewaysfigure}[p]
         \centering
         \includegraphics[width=\textwidth]{appendices/grasper-ctl.pdf}
@@ -176,7 +179,7 @@
 
     \inputminted[linenos, frame=lines, breaklines]{python}{"C:/Users/wyatt/Documents/GVSU/Thesis/PerchDetector/datacollector.py"}
 
-    
+
     \section{Detection Results Labelling Script}
     \label{app:label-code}
 
@@ -188,9 +191,5 @@
     \inputminted[linenos, frame=lines, breaklines]{python}{"C:/Users/wyatt/Documents/GVSU/Thesis/PerchDetector/sim-retest.py"}
 
 \end{appendices}
-
-
-%\section{Submission Agreement}
-
 
 \end{document}
