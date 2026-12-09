@@ -97,3 +97,46 @@ of low-quality background pixels, previously discussed with regard to improving 
 detection, could also improve the processing time and thus the dynamic responsiveness of perch detection. Removing more 
 points that have low quality data or are less likely to be perches reduces the size of the point cloud that the Hough 
 transform must process, which reduces the computation time it requires.
+
+\subsubsection{Sensitivity to Misalignment}
+
+As mentioned in Section \ref{sec:discussion:dist-errors} the estimation of perch orientation needs work to improve the reliability
+of the angle measurements, particularly the azimuth $\alpha$. 
+When the perch azimuth was incorrectly identified it tended to be due to the major axis of the perch being detected across the diagonal
+of the perch, rather than along its true length axis (this is illustrated in Section \ref{sec:discussion:dist-errors}, Fig. \ref{fig:azim-error-ex}).
+Given this, (\ref{eqn:azim-err-bound}) could give an estimate of the upper bound of the error in $\alpha$. 
+
+This error bound, paired with a formula for the maximum misalignment the grasper can tolerate (this would need to be derived from the specific grasper 
+design used based on its opening width, spacing of the two clasps if two are used, and the size of any additional guides),
+could then be used to check if the perches true orientation is likely to be past what the grasper can accommodate. This 
+would not solve the unreliability of orientation estimates, but would allow a drone to abort and retry a perch attempt if it is too 
+likely to fail.
+
+\begin{minipage}{\linewidth}
+    \label{eqn:azim-err-bound}
+    \begin{equation}
+        \Delta \alpha \leq arctan(\frac{w}{l})
+    \end{equation}\\
+    Where:
+    \begin{itemize}
+        \item $\Delta \alpha$: Error in the measurement of $\alpha$ [deg].
+        \item $w$: Measured width of the perch [mm].
+        \item $l$: Measured length of the perch segment visible in the camera frame [mm].
+    \end{itemize}   
+    \vspace{\baselineskip}
+\end{minipage}
+
+As an alternative to software improvements, adding mechanical guides 
+similar to the design by Hoang et al. \cite{hoang_autonomous_2024} could reduce the impact of misalignment by providing a corrective
+force to align the drone as it approaches the perch. However, such a design would likely require testing under real flight conditions, 
+integrated with a drone, since its success likely depends on the drone's ability to provide sufficient upward force on the perch and guide, 
+while maintaining stable flight. Hoang et al. state that their design can accommodate 22.5cm of lateral misalignment (half their guide's width of
+45cm) \cite{hoang_autonomous_2024}, however no testing or analysis of the impact perching with such misalignment might have on flight controls was provided.
+
+Further testing and analysis similar to that described in Section \ref{sec:methods:analysis-accuracy} with testing of multiple perch widths and 
+azimuth angles could verify that (\ref{eqn:azim-err-bound}) provides an accurate estimate of the error bound. 
+Additionally, testing similar to that in Section \ref{sec:methods:e2e} with controlled perch width, orientation, and lateral offset 
+and recording if the perch is detected as within or without acceptable orientation would be needed for this modification. From this, measures could be determined 
+of the rate of successful rejection of perches that are outside what the device can grasp, as well as the rate of rejection for perches that the device 
+in reality could have grasped successfully. 
+

@@ -15,7 +15,10 @@ Further work is also required to resolve the errors in azimuth angle measurement
 and meet goal 1 of Table \ref{tab:design-goals}. Though distance showed decreasing error as the perch grew closer, and elevation measurement
 shows consistent errors under 8 degrees, the tendency of azimuth estimation to become less accurate as the perch grows closer may 
 prevent the perch detection method from guiding a drone to a perch even under ideal conditions. Refinement of the line detection algorithm 
-to produce more consistent orientation estimates is needed for this method to find use in field applications. 
+to produce more consistent orientation estimates is needed for this method to find use in field applications. A measure is proposed in 
+(\ref{eqn:azim-err-bound}) to reject perches that are unlikely to be grasped successfully. As an alternative, the grasper 
+may be modified with mechanical guides to correct the drones position without software changes, though this may need verification with a 
+completed drone in-flight testing. 
 
 Overall improving the ability of the image processing pipeline to remove background points that are likely to have low quality disparity data
 or be unlikely to correspond to valid perches was identified as the most impactful area for future work, as this could impact many of the 
